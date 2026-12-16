@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { HubSpotForm } from "../components/HubSpotForm";
 import icoPin36 from "@/assets/iconos/v6.svg";
 import icoVideo from "@/assets/iconos/v7.svg";
@@ -14,6 +15,25 @@ import "./Home.css";
 
 // Maquetada desde el Figma "pagina web oliv 2" (frame de 1440 px, contenido de 1200 px).
 const COTIZAR = "#cotizar";
+
+// Campo oculto del formulario de HubSpot con el interés elegido en el hero (VIVE / INVIERTE).
+// Formato del API de formularios v4: "<objectTypeId>/<propiedad>"; 0-1 = contacto.
+const CAMPO_INTERES = "0-1/interes_oliv";
+
+type FormularioHubSpot = { setFieldValue: (campo: string, valor: string) => void };
+declare global {
+  interface Window {
+    HubSpotFormsV4?: { getForms: () => FormularioHubSpot[]; getFormFromEvent: (e: Event) => FormularioHubSpot };
+  }
+}
+
+// Si el formulario aún no cargó cuando la persona elige, el valor se aplica en cuanto esté listo.
+let interesElegido: string | null = null;
+
+const elegirInteres = (valor: "VIVE" | "INVIERTE") => {
+  interesElegido = valor;
+  window.HubSpotFormsV4?.getForms().forEach((f) => f.setFieldValue(CAMPO_INTERES, valor));
+};
 const contenedor = "mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-[120px]";
 
 /** Imagen recortada igual que en el Figma: posición y tamaño relativos a su caja. */
@@ -148,7 +168,9 @@ const OpcionHero = ({
   precio,
   area,
   parqueaderoSubrayado,
+  onClick,
 }: {
+  onClick: () => void;
   icono: string;
   fondoIcono: string;
   titulo: string;
@@ -160,6 +182,7 @@ const OpcionHero = ({
 }) => (
   <a
     href={COTIZAR}
+    onClick={onClick}
     className="flex flex-1 flex-col items-center gap-[4.3px] rounded-[10px] border border-[var(--borde-tipologia)] bg-white px-[12px] pb-[18px] pt-[22px] text-center transition hover:border-[var(--oro)]"
   >
     <span className="pb-[6px]">
@@ -262,6 +285,14 @@ const BloqueTipologias = ({
 );
 
 function Home() {
+  useEffect(() => {
+    const alCargar = (e: Event) => {
+      if (interesElegido) window.HubSpotFormsV4?.getFormFromEvent(e).setFieldValue(CAMPO_INTERES, interesElegido);
+    };
+    window.addEventListener("hs-form-event:on-ready", alCargar);
+    return () => window.removeEventListener("hs-form-event:on-ready", alCargar);
+  }, []);
+
   return (
     <div className="home-oliv min-h-screen">
       {/* 1 · Primer pantallazo con cotización por pasos */}
@@ -328,8 +359,9 @@ function Home() {
               </h2>
               <p className="mt-[15px] text-[16px] font-semibold">Primero, ¿para qué lo buscas?</p>
               <div className="mt-[16px] flex flex-col gap-[14px] sm:flex-row">
-                <OpcionHero icono={icoCasa} fondoIcono="bg-[#f4ecec]" titulo="Para vivir" torre="LIVA" colorTorre="text-[var(--vino)]" precio="$580.000.000" area="65 m²" />
+                <OpcionHero onClick={() => elegirInteres("VIVE")} icono={icoCasa} fondoIcono="bg-[#f4ecec]" titulo="Para vivir" torre="LIVA" colorTorre="text-[var(--vino)]" precio="$580.000.000" area="65 m²" />
                 <OpcionHero
+                  onClick={() => elegirInteres("INVIERTE")}
                   icono={icoLlave}
                   fondoIcono="bg-[#eef0e2]"
                   titulo="Para invertir"
@@ -620,7 +652,7 @@ function Home() {
       </section>
 
       {/* 10 · Cierre */}
-      <section id="cotizar" className="scroll-mt-4">
+      <section>
         <div className="bg-[#efe8db] py-16 md:py-[88px]">
           <div className={`${contenedor} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
             <div className="flex max-w-[640px] flex-col gap-[14px] lg:pb-[39px]">
@@ -641,7 +673,7 @@ function Home() {
         </div>
         <div className="bg-[#ece8dc] py-16 md:py-[96px]">
           <div className={contenedor}>
-            <div className="mx-auto max-w-[890px] rounded-2xl border border-[#ece6da] bg-white px-4 py-8 shadow-[0_30px_70px_-10px_rgba(28,43,26,0.25)] sm:px-10 sm:py-10 md:px-[50px] md:py-[50px]">
+            <div id="cotizar" className="mx-auto max-w-[890px] scroll-mt-6 rounded-2xl border border-[#ece6da] bg-white px-4 py-8 shadow-[0_30px_70px_-10px_rgba(28,43,26,0.25)] sm:px-10 sm:py-10 md:px-[50px] md:py-[50px]">
               <h2 className="serif px-2 text-[28px] font-semibold leading-tight sm:px-0 md:text-[32px]">Regístrate y accede a precios de lanzamiento</h2>
               <p className="mt-2 px-2 text-[15px] text-[var(--texto-suave)] sm:px-0 md:text-[16px]">
                 Déjanos tus datos para recibir información exclusiva y prioritaria.
