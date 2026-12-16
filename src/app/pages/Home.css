@@ -1,15 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
 
+/* Colores tomados del prototipo de Figma "pagina web oliv 2". */
 .home-oliv {
-  --verde: #2f3d22;
-  --verde-texto: #2b3820;
-  --oro: #b8923d;
+  --verde: #2f3c20;
+  --verde-texto: #252412;
+  --oro: #b6943b;
   --oro-texto: #9a7a30;
   --vino: #7b2340;
   --oliva: #7d8b3a;
-  --arena: #f4efe7;
-  --arena-oscura: #ebe4d8;
-  --tarjeta: #fdfbf6;
+  --arena: #f5f0ea;
+  --arena-oscura: #ede5d8;
+  --arena-cotizacion: #f0e8db;
+  --arena-formulario: #ece8dc;
+  --arena-footer: #ebe3d8;
+  --tarjeta: #fefdf8;
   font-family: "Jost", sans-serif;
   color: var(--verde-texto);
   background: var(--arena);
@@ -20,9 +24,9 @@
 }
 
 .home-oliv .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--oro-texto);
 }

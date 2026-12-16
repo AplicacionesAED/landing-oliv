@@ -10,7 +10,7 @@ import {
   Video,
 } from "lucide-react";
 import { HubSpotForm } from "../components/HubSpotForm";
-import logoClaro from "@/assets/e70c42e76d8f373f7319be198453a0d6dc47133e.webp";
+import logoClaro from "@/assets/logo-oliv-claro.webp";
 import logoVerde from "@/assets/logo-oliv-verde.webp";
 import "./Home.css";
 
@@ -58,8 +58,8 @@ const invertir: Tipologia[] = [
 ];
 
 const dia = [
-  { hora: "6:30 A. M.", texto: "Caminas entre jardines y árboles nativos.", img: "/slides/paisajismo-bosque.webp" },
-  { hora: "10:00 A. M.", texto: "Yoga al aire libre, entre jardines.", img: "/slides/amenidades-yoga.webp" },
+  { hora: "6:30 A. M.", texto: "Caminas entre jardines y árboles nativos.", img: "/slides/amenidades-yoga.webp" },
+  { hora: "10:00 A. M.", texto: "Yoga al aire libre, entre jardines.", img: "/home/yoga.webp" },
   { hora: "4:00 P. M.", texto: "Tarde de piscina, sin salir de casa.", img: "/slides/amenidades-piscina.webp" },
   { hora: "5:00 P. M.", texto: "Tus hijos jugando al aire libre, lejos de las pantallas.", img: "/slides/parque-infantil.webp" },
   { hora: "5:30 P. M.", texto: "Un partido con amigos, cuando baja el sol.", img: "/home/canchas.webp" },
@@ -89,14 +89,15 @@ const respaldo = [
   ["Dra. Sofía Lissbrant", "PhD, Purdue. Directora de Sostenibilidad de AED y diseñadora de la restauración del bosque."],
 ];
 
-const contenedor = "mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-24";
+// Página de 1440 px con 120 px de margen lateral (contenido de 1200 px), como en el Figma.
+const contenedor = "mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-[120px]";
+const tituloSeccion = "serif text-[36px] font-medium leading-[1.05] md:text-[50px] md:leading-[50px]";
 
-const BotonOro = ({ children, icono }: { children: React.ReactNode; icono?: React.ReactNode }) => (
+const BotonOro = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <a
     href={COTIZAR}
-    className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[var(--oro)] px-6 py-3 text-sm font-medium text-[var(--verde-texto)] transition hover:brightness-105"
+    className={`inline-flex h-[52px] items-center justify-center gap-2 rounded-[3px] bg-[var(--oro)] px-8 text-[16px] font-medium text-[var(--verde-texto)] transition hover:brightness-105 ${className}`}
   >
-    {icono}
     {children}
   </a>
 );
@@ -123,13 +124,13 @@ const OpcionHero = ({
     className="flex flex-col items-center rounded-lg border border-[#e6ddcd] bg-white px-3 py-5 text-center transition hover:border-[var(--oro)] hover:shadow-md"
   >
     <span className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full ${fondoIcono}`}>{icono}</span>
-    <span className="serif text-[26px] leading-tight">{titulo}</span>
+    <span className="serif text-[27px] font-medium leading-tight">{titulo}</span>
     <span className={`mt-1 text-[10px] font-medium tracking-[0.18em] ${colorTorre}`}>{torre}</span>
-    <span className="mt-3 text-[13px] font-semibold">
+    <span className="mt-3 text-[14px] font-semibold">
       Desde <span className="underline underline-offset-2">{precio}</span>
     </span>
-    <span className="text-[13px] font-semibold">Con parqueadero incluido</span>
-    <span className="mt-1 text-[11px] text-[#5f5f55]">
+    <span className="text-[14px] font-semibold">Con parqueadero incluido</span>
+    <span className="mt-1 text-[12.5px] text-[#5f5f55]">
       Área privada desde <span className="underline underline-offset-2">{area}</span>
     </span>
   </a>
@@ -137,44 +138,44 @@ const OpcionHero = ({
 
 const TarjetaTipologia = ({ t, etiqueta, colorPunto }: { t: Tipologia; etiqueta: string; colorPunto: string }) => (
   <article className="overflow-hidden rounded-[4px] border border-[#e6ddcd] bg-[var(--tarjeta)]">
-    <div className="relative h-[235px]">
+    <div className="relative h-[240px] md:h-[300px]">
       <img src={t.img} alt={`Render interior ${t.torre} Tipo ${t.tipo}`} className="h-full w-full object-cover" loading="lazy" />
-      <span className="absolute bottom-3 left-3 rounded-[2px] bg-[#2f3d22]/85 px-2 py-1 text-[10px] text-white/90">
+      <span className="absolute bottom-3 left-3 rounded-[2px] bg-[#2f3c20]/85 px-2 py-1 text-[12px] text-white/90">
         Render interior de referencia
       </span>
     </div>
-    <div className="p-6">
-      <p className="flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] text-[var(--vino)]">
+    <div className="px-7 pb-6 pt-7">
+      <p className="flex items-center gap-2 text-[10px] font-medium tracking-[0.15em] text-[var(--vino)]">
         <span className={`h-1.5 w-1.5 rounded-full ${colorPunto}`} />
         {etiqueta}
       </p>
-      <h3 className="serif mt-2 text-[28px]">
+      <h3 className="serif mt-2 text-[32px] font-medium leading-tight">
         {t.torre} · Tipo <span className="underline underline-offset-4">{t.tipo}</span>
       </h3>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-[12px]">
+      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px]">
         <div>
-          <dt className="text-[10px] text-[#6b6b60]">Alcobas y baños</dt>
+          <dt className="text-[12px] text-[#6b6b60]">Alcobas y baños</dt>
           <dd className="font-medium">{t.alcobas}</dd>
         </div>
         <div>
-          <dt className="text-[10px] text-[#6b6b60]">Área privada desde</dt>
+          <dt className="text-[12px] text-[#6b6b60]">Área privada desde</dt>
           <dd className="font-medium underline underline-offset-2">{t.area}</dd>
         </div>
         <div>
-          <dt className="text-[10px] text-[#6b6b60]">Uso</dt>
+          <dt className="text-[12px] text-[#6b6b60]">Uso</dt>
           <dd className="font-medium">{t.uso}</dd>
         </div>
       </dl>
-      <div className="mt-5 border-t border-[#e6ddcd] pt-5">
+      <div className="mt-4 border-t border-[#e6ddcd] pt-4">
         <p className="flex items-baseline gap-2">
-          <span className="text-[11px] text-[#6b6b60]">Desde</span>
-          <span className="serif text-[26px] font-semibold underline underline-offset-4">{t.precio}</span>
+          <span className="text-[12.5px] text-[#6b6b60]">Desde</span>
+          <span className="serif text-[34px] font-semibold leading-none underline underline-offset-4">{t.precio}</span>
         </p>
-        <p className="ml-[42px] text-[11px] text-[#6b6b60]">Con parqueadero incluido</p>
+        <p className="ml-[46px] mt-1 text-[13px] text-[#6b6b60]">Con parqueadero incluido</p>
       </div>
       <a
         href={COTIZAR}
-        className="mt-5 block rounded-[3px] border border-[var(--verde-texto)] py-3 text-center text-sm font-medium transition hover:bg-[var(--verde)] hover:text-white"
+        className="mt-4 flex h-12 items-center justify-center rounded-[3px] border border-[var(--verde-texto)] text-[16px] font-medium transition hover:bg-[var(--verde)] hover:text-white"
       >
         Cotizar este apartamento
       </a>
@@ -197,13 +198,13 @@ const SeccionTipologias = ({
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <p className="eyebrow">Tipologías</p>
-        <h2 className="serif mt-3 text-[36px] leading-tight md:text-[46px]">{titulo}</h2>
+        <h2 className={`${tituloSeccion} mt-3`}>{titulo}</h2>
       </div>
-      <p className="max-w-[300px] text-[12px] text-[#5f5f55]">
+      <p className="max-w-[310px] text-[14px] leading-relaxed text-[#5f5f55] md:mr-16">
         Precios de referencia de la lista vigente. En tu cotización recibes todas las tipologías disponibles.
       </p>
     </div>
-    <div className="mt-8 grid gap-6 md:grid-cols-2">
+    <div className="mt-10 grid gap-[26px] md:grid-cols-2">
       {items.map((t) => (
         <TarjetaTipologia key={t.torre + t.tipo} t={t} etiqueta={etiqueta} colorPunto={colorPunto} />
       ))}
@@ -216,51 +217,51 @@ function Home() {
     <div className="home-oliv min-h-screen">
       {/* Hero */}
       <header className="relative mx-auto max-w-[1440px] overflow-hidden text-white">
-        <img src="/slides/urbanismo-vista-aerea.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src="/slides/urbanismo-vista-aerea.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1f2a14]/90 via-[#1f2a14]/60 to-[#1f2a14]/20" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1f2a14]/60 via-transparent to-[#1f2a14]/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1f2a14]/40 via-transparent to-[#1f2a14]/50" />
 
-        <div className="relative flex min-h-[860px] flex-col px-6 pb-8 pt-8 md:px-12 lg:px-24">
+        <div className="relative flex min-h-[858px] flex-col px-6 pb-8 pt-7 md:px-12 xl:px-[120px]">
           <div className="flex items-center justify-between">
-            <img src={logoClaro} alt="OLIV Cartagena" className="h-10 w-auto" />
+            <img src={logoClaro} alt="OLIV Cartagena" className="h-[47px] w-auto" />
             <a
               href={COTIZAR}
-              className="inline-flex items-center gap-2 rounded-full border border-white/70 px-4 py-2 text-xs transition hover:bg-white/10"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-white/70 px-5 text-[14px] transition hover:bg-white/10"
             >
-              <MessageCircle size={14} />
+              <MessageCircle size={15} />
               Quiero Cotizar
             </a>
           </div>
 
-          <div className="mt-14 grid flex-1 items-center gap-12 lg:grid-cols-[1fr_440px]">
-            <div>
-              <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.2em]">
+          <div className="mt-12 grid items-start gap-12 lg:mt-[88px] lg:grid-cols-[1fr_470px]">
+            <div className="lg:pt-[68px]">
+              <p className="flex items-center gap-2 text-[12px] font-medium tracking-[0.2em]">
                 <span className="h-2 w-2 rounded-full bg-[#9bc35a]" />
                 EN PREVENTA
               </p>
-              <h1 className="serif mt-4 max-w-[640px] text-[44px] leading-[1.05] md:text-[60px]">
+              <h1 className="serif mt-4 max-w-[650px] text-[44px] font-medium leading-[1.05] md:text-[68px] md:leading-[66px]">
                 Apartamentos rodeados de bosque nativo en la Zona Norte de Cartagena
               </h1>
-              <p className="serif mt-6 text-[22px] italic text-[#e9dfc6]">Cartagena, con espacio para respirar.</p>
-              <p className="mt-4 flex items-center gap-2 text-[13px]">
-                <MapPin size={14} />
+              <p className="serif mt-6 text-[28px] italic text-[#e9dfc6]">Cartagena, con espacio para respirar.</p>
+              <p className="mt-4 flex items-center gap-2 text-[16px]">
+                <MapPin size={16} />
                 KM 12 Vía al Mar
               </p>
             </div>
 
             {/* Tarjeta de cotización */}
             <div className="relative overflow-hidden rounded-xl bg-[var(--tarjeta)] text-[var(--verde-texto)] shadow-2xl">
-              <div className="absolute left-0 top-0 h-[3px] w-1/3 bg-[var(--oro)]" />
-              <div className="p-6">
+              <div className="absolute left-0 top-0 h-[3px] w-1/5 bg-[var(--oro)]" />
+              <div className="px-7 pb-3 pt-7">
                 <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.18em] text-[var(--oro-texto)]">
+                  <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.15em] text-[var(--oro-texto)]">
                     <Clock size={12} />
                     MENOS DE 1 MINUTO
                   </p>
-                  <p className="text-[11px] text-[#6b6b60]">Paso 1 de 3</p>
+                  <p className="text-[14px] text-[#6b6b60]">Paso 1 de 5</p>
                 </div>
-                <h2 className="serif mt-3 text-[32px] leading-[1.1]">Recibe tu cotización por WhatsApp</h2>
-                <p className="mt-3 text-[14px] font-medium">Primero, ¿para qué lo buscas?</p>
+                <h2 className="serif mt-3 text-[34px] font-medium leading-[1.1]">Recibe tu cotización por WhatsApp</h2>
+                <p className="mt-3 text-[16.5px] font-medium">Primero, ¿para qué lo buscas?</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <OpcionHero
                     icono={<House size={22} className="text-[var(--vino)]" />}
@@ -281,20 +282,20 @@ function Home() {
                     area="41,7 m²"
                   />
                 </div>
-                <a href={COTIZAR} className="mt-4 block text-center text-[13px] underline underline-offset-2">
+                <a href={COTIZAR} className="mt-4 block text-center text-[14px] underline underline-offset-2">
                   Aún lo estoy decidiendo
                 </a>
               </div>
-              <p className="flex items-center gap-2 bg-[#efe9dd] px-6 py-3 text-[11px] text-[#4f4f45]">
+              <p className="flex items-center gap-2 bg-[#efe9dd] px-7 py-3 text-[12.5px] text-[#4f4f45]">
                 <Lock size={12} className="shrink-0" />
                 Sin compromiso. Incluye plan de pagos y Bono aplicado a tu inmueble.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-2 text-[10px] text-white/80 md:flex-row md:items-center md:justify-between">
+          <div className="mt-auto flex flex-col gap-2 pt-10 text-[14px] text-white/80 md:flex-row md:items-center md:justify-between">
             <p className="flex items-center gap-2">
-              <ShieldCheck size={12} />
+              <ShieldCheck size={13} />
               Tus aportes se consignan en Alianza Fiduciaria · Construyen AED Constructores y J&amp;S Constructora
             </p>
             <p>Render ilustrativo</p>
@@ -303,44 +304,44 @@ function Home() {
       </header>
 
       {/* Torres bajas + Por qué OLIV */}
-      <section className="py-16 md:py-20">
+      <section className="pb-16 pt-[106px]">
         <div className={contenedor}>
-          <div className="relative h-[320px] overflow-hidden md:h-[560px]">
+          <div className="relative h-[340px] overflow-hidden md:h-[666px]">
             <img src="/home/torres-jardin.webp" alt="Torres de OLIV entre jardines" className="h-full w-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-l from-black/35 via-transparent to-transparent" />
-            <p className="serif absolute left-6 right-6 top-1/2 -translate-y-1/2 md:left-auto text-center text-[22px] uppercase leading-tight text-white md:right-16 md:text-[32px]">
+            <div className="absolute inset-0 bg-black/15" />
+            <p className="serif absolute inset-x-6 top-[52%] -translate-y-1/2 text-center text-[26px] font-medium uppercase leading-[0.95] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-[36px]">
               Torres bajas separadas
               <br />
               por naturaleza
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
+          <div className="mt-16 grid gap-8 lg:grid-cols-[648px_1fr] lg:items-end lg:gap-x-0">
             <div>
               <p className="eyebrow">Por qué OLIV</p>
-              <h2 className="serif mt-3 max-w-[480px] text-[36px] leading-[1.1] md:text-[44px]">
+              <h2 className={`${tituloSeccion} mt-3 max-w-[540px]`}>
                 Cartagena lo tiene todo. OLIV te da un espacio para vivirlo mejor.
               </h2>
-              <p className="mt-4 max-w-[440px] text-[13px] text-[#4f4f45]">
+              <p className="mt-4 max-w-[520px] text-[17px] leading-[1.55] text-[#4f4f45]">
                 Playa, historia y ritmo, sí; y ahora un lugar donde abres la ventana y ves verde.
               </p>
             </div>
-            <p className="serif text-[22px] italic leading-snug text-[#4f5a3f]">
+            <p className="serif max-w-[500px] text-[26px] italic leading-[1.2] text-[#4f5a3f] md:text-[32px]">
               Por eso en OLIV decidimos baja densidad, decidimos respetar la vegetación, decidimos crecer distinto.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {razones.map((r) => (
-              <article key={r.titulo} className="overflow-hidden rounded-[4px] border border-[#e6ddcd] bg-[var(--tarjeta)]">
+              <article key={r.titulo} className="flex flex-col overflow-hidden rounded-[4px] border border-[#e6ddcd] bg-[var(--tarjeta)]">
                 <img src={r.img} alt="" className="h-[200px] w-full object-cover" loading="lazy" />
-                <div className="p-6">
-                  <h3 className="serif text-[24px] leading-tight">{r.titulo}</h3>
-                  <p className="mt-3 text-[12px] leading-relaxed text-[#4f4f45]">{r.texto}</p>
+                <div className="flex flex-1 flex-col p-8">
+                  <h3 className="serif text-[30px] font-medium leading-[32px]">{r.titulo}</h3>
+                  <p className="mt-3 text-[15.5px] leading-6 text-[#4f4f45]">{r.texto}</p>
                   {r.chips && (
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-auto flex flex-wrap gap-2 pt-8">
                       {r.chips.map((c) => (
-                        <span key={c} className="rounded-full bg-[#eee7da] px-3 py-1 text-[10px]">
+                        <span key={c} className="flex h-[30px] items-center rounded-full bg-[#eee7da] px-3 text-[13px]">
                           {c}
                         </span>
                       ))}
@@ -354,43 +355,43 @@ function Home() {
       </section>
 
       {/* Tipologías */}
-      <section className="space-y-16 bg-[var(--arena-oscura)] py-16 md:py-20">
+      <section className="space-y-[52px] bg-[var(--arena-oscura)] py-24">
         <SeccionTipologias titulo="Elige cómo quieres vivir OLIV" items={vivir} etiqueta="PARA VIVIR" colorPunto="bg-[var(--vino)]" />
         <SeccionTipologias titulo="Elige cómo quieres invertir en OLIV" items={invertir} etiqueta="PARA INVERTIR" colorPunto="bg-[var(--oliva)]" />
       </section>
 
       {/* Un día en OLIV */}
-      <section className="bg-[var(--verde)] py-16 text-[#f4efe7] md:py-20">
+      <section className="bg-[var(--verde)] pb-24 pt-[110px] text-[#f4efe7]">
         <div className={contenedor}>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow !text-[var(--oro)]">La vida en OLIV</p>
-              <h2 className="serif mt-3 text-[36px] md:text-[46px]">Un día en OLIV</h2>
-              <p className="mt-2 text-[13px] text-white/80">Así se siente vivir rodeado de bosque nativo.</p>
+              <h2 className="serif mt-3 text-[36px] font-medium leading-[1.05] md:text-[52px]">Un día en OLIV</h2>
+              <p className="mt-2 text-[17px] text-white/80">Así se siente vivir rodeado de bosque nativo.</p>
             </div>
-            <BotonOro icono={null}>
+            <BotonOro className="md:w-[244px]">
               Quiero mi cotización <ArrowRight size={14} />
             </BotonOro>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {dia.map((d) => (
-              <figure key={d.hora} className="relative h-[360px] overflow-hidden rounded-[4px]">
+              <figure key={d.hora} className="relative h-[400px] overflow-hidden rounded-[4px] lg:h-[460px]">
                 <img src={d.img} alt="" className="h-full w-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <figcaption className="absolute bottom-5 left-5 right-5">
-                  <p className="text-[9px] tracking-[0.2em] text-white/80">{d.hora}</p>
-                  <p className="serif mt-1 text-[20px] leading-tight text-white">{d.texto}</p>
+                <figcaption className="absolute bottom-8 left-5 right-5">
+                  <p className="text-[12px] tracking-[0.2em] text-white/80">{d.hora}</p>
+                  <p className="serif mt-1 text-[24px] font-medium leading-[28px] text-white">{d.texto}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-10 flex flex-wrap gap-2.5">
             {amenidades.map((a) => (
-              <span key={a} className="rounded-full border border-white/40 px-4 py-1.5 text-[11px]">
+              <span key={a} className="flex h-9 items-center rounded-full border border-white/40 px-4 text-[13.5px]">
                 {a}
               </span>
             ))}
-            <a href={COTIZAR} className="rounded-full border border-white/40 px-4 py-1.5 text-[11px] underline underline-offset-2">
+            <a href={COTIZAR} className="flex h-9 items-center rounded-full border border-white/40 px-4 text-[13.5px] underline underline-offset-2">
               + amenidades
             </a>
           </div>
@@ -398,31 +399,34 @@ function Home() {
       </section>
 
       {/* Ubicación */}
-      <section className="py-16 md:py-20">
-        <div className={`${contenedor} grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center`}>
-          <div className="rounded-[4px] border border-[#ddd4c4] bg-[var(--arena-oscura)] p-4">
-            <MapPin size={20} className="mx-auto mb-3 text-[var(--verde-texto)]" />
-            <img
-              src="/slides/mapa-ubicacion.webp"
-              alt="Mapa de ubicación de OLIV en el KM 12 Vía al Mar"
-              className="aspect-[1.3] w-full object-cover object-left"
-              loading="lazy"
-            />
-            <p className="mt-3 text-center text-[9px] tracking-[0.2em] text-[#6b6b60]">MAPA DE GOOGLE · KM 12 VÍA AL MAR</p>
+      <section className="pb-[104px] pt-24">
+        <div className={`${contenedor} grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20 xl:grid-cols-[622px_1fr]`}>
+          <div className="rounded-[4px] border border-[#ddd4c4] bg-[var(--arena-oscura)] p-5 xl:-ml-[60px] xl:w-[682px]">
+            <MapPin size={22} className="mx-auto mb-3 text-[var(--verde-texto)]" />
+            <div className="relative aspect-[1.57] w-full overflow-hidden">
+              {/* El mapa del proyecto trae la leyenda a la derecha; se recorta para mostrar solo el mapa, como en el Figma. */}
+              <img
+                src="/slides/mapa-ubicacion.webp"
+                alt="Mapa de ubicación de OLIV en el KM 12 Vía al Mar"
+                className="absolute left-0 top-1/2 w-[136%] max-w-none -translate-y-1/2"
+                loading="lazy"
+              />
+            </div>
+            <p className="mt-3 text-center text-[10px] tracking-[0.15em] text-[#6b6b60]">MAPA DE GOOGLE · KM 12 VÍA AL MAR</p>
           </div>
           <div>
             <p className="eyebrow">Ubicación</p>
-            <h2 className="serif mt-3 text-[36px] leading-[1.1] md:text-[44px]">Cerca de todo lo que necesitas</h2>
-            <p className="mt-3 text-[14px] font-medium">KM 12 Vía al Mar, Zona Norte de Cartagena de Indias,</p>
-            <ul className="mt-4">
+            <h2 className={`${tituloSeccion} mt-3`}>Cerca de todo lo que necesitas</h2>
+            <p className="mt-4 text-[18px] font-semibold">KM 12 Vía al Mar, Zona Norte de Cartagena de Indias,</p>
+            <ul className="mt-3">
               {cercanias.map(([lugar, tiempo]) => (
-                <li key={lugar} className="flex justify-between border-b border-[#ddd4c4] py-2 text-[12px]">
+                <li key={lugar} className="flex h-[49px] items-center justify-between border-b border-[#ddd4c4] text-[18px]">
                   <span>{lugar}</span>
                   <span className="font-semibold">{tiempo}</span>
                 </li>
               ))}
             </ul>
-            <p className="serif mt-6 text-[19px] italic leading-snug text-[#4f5a3f]">
+            <p className="serif mt-6 text-[24px] italic leading-snug text-[#4f5a3f]">
               Y un entorno que no se repite: con la reserva natural de un arroyo que no se puede replicar.
             </p>
           </div>
@@ -430,43 +434,47 @@ function Home() {
       </section>
 
       {/* Forma de pago */}
-      <section className="bg-[var(--arena-oscura)] py-16 md:py-20">
-        <div className={`${contenedor} grid gap-10 lg:grid-cols-2 lg:items-start`}>
+      <section className="bg-[var(--arena-oscura)] py-24">
+        <div className={`${contenedor} grid gap-10 lg:grid-cols-[1fr_560px] lg:items-start`}>
           <div>
             <p className="eyebrow">Forma de pago</p>
-            <h2 className="serif mt-3 text-[36px] leading-[1.1] md:text-[44px]">Paga tu cuota inicial mientras construimos</h2>
-            <ol className="mt-6 space-y-4">
+            <h2 className={`${tituloSeccion} mt-3`}>
+              Paga tu cuota inicial
+              <br />
+              mientras construimos
+            </h2>
+            <ol className="mt-6 space-y-[30px]">
               {[
                 ["Separa tu apartamento", <>Con <span className="underline underline-offset-2">$2'000.000</span>.</>],
                 ["Completa el 30 % durante la obra", "En cuotas mensuales que se consignan en Alianza Fiduciaria."],
                 ["Paga el 70 % contra entrega", "Con tu crédito hipotecario o con recursos propios."],
               ].map(([titulo, texto], i) => (
-                <li key={i} className="flex gap-4">
-                  <span className="serif flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--verde)] text-[13px] text-white">
+                <li key={i} className="flex items-center gap-4">
+                  <span className="serif flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--verde)] text-[14px] text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-[14px] font-medium">{titulo}</p>
-                    <p className="text-[11px] text-[#4f4f45]">{texto}</p>
+                    <p className="text-[19px] font-medium">{titulo}</p>
+                    <p className="text-[15px] text-[#4f4f45]">{texto}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <div className="rounded-[4px] bg-[var(--tarjeta)] p-6 text-[12px]">
-              <p className="text-[9px] font-medium tracking-[0.2em]">
+            <div className="rounded-[4px] bg-[var(--tarjeta)] px-7 py-6 text-[16px]">
+              <p className="text-[11px] font-medium tracking-[0.2em]">
                 EJEMPLO · SEIVA DESDE <span className="underline underline-offset-2">$395.000.000</span>
               </p>
               <div className="mt-3 flex justify-between">
                 <span>Cuota inicial (30 %)</span>
                 <span className="font-semibold">$118.500.000</span>
               </div>
-              <div className="mt-3 flex justify-between pl-3 text-[11px] text-[#4f4f45]">
+              <div className="mt-3 flex justify-between pl-4 text-[14px] text-[#4f4f45]">
                 <span>Separación</span>
                 <span className="underline underline-offset-2">$2.000.000</span>
               </div>
-              <div className="mt-2 flex justify-between pl-3 text-[11px] text-[#4f4f45]">
+              <div className="mt-3 flex justify-between pl-4 text-[14px] text-[#4f4f45]">
                 <span>Cuotas mensuales</span>
                 <span className="underline underline-offset-2">34 de $3.426.000</span>
               </div>
@@ -474,11 +482,11 @@ function Home() {
                 <span>Saldo contra entrega (70 %)</span>
                 <span className="font-semibold">$276.500.000</span>
               </div>
-              <p className="mt-3 text-[9px] text-[#6b6b60]">Ejemplo con precio de referencia. Tu asesor ajusta el plan a tu caso.</p>
+              <p className="mt-3 text-[12.5px] text-[#6b6b60]">Ejemplo con precio de referencia. Tu asesor ajusta el plan a tu caso.</p>
             </div>
             <a
               href={COTIZAR}
-              className="mt-4 block rounded-[3px] bg-[var(--verde)] py-3 text-center text-sm font-medium text-white transition hover:brightness-110"
+              className="mt-5 flex h-[52px] items-center justify-center rounded-[3px] bg-[var(--verde)] text-[16.5px] font-medium text-white transition hover:brightness-110"
             >
               Recibir mi plan de pagos
             </a>
@@ -487,20 +495,20 @@ function Home() {
       </section>
 
       {/* Respaldo */}
-      <section className="py-16 md:py-20">
+      <section className="pb-24 pt-32">
         <div className={contenedor}>
           <p className="eyebrow">Respaldo</p>
-          <h2 className="serif mt-3 text-[36px] md:text-[44px]">Quién está detrás de OLIV</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className={`${tituloSeccion} mt-3`}>Quién está detrás de OLIV</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {respaldo.map(([nombre, texto]) => (
-              <div key={nombre} className="border-t border-[var(--verde-texto)] pt-4">
-                <h3 className="serif text-[22px]">{nombre}</h3>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#4f4f45]">{texto}</p>
+              <div key={nombre} className="border-t-2 border-[var(--verde-texto)] pt-4">
+                <h3 className="serif text-[26px] font-medium">{nombre}</h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#4f4f45]">{texto}</p>
               </div>
             ))}
           </div>
-          <div className="mt-10 flex flex-col gap-2 rounded-[4px] border border-[#e6ddcd] bg-[var(--tarjeta)] px-5 py-4 text-[11px] sm:flex-row sm:justify-between">
-            <span className="text-[9px] font-medium tracking-[0.2em]">SALA DE VENTAS</span>
+          <div className="mt-12 flex min-h-[68px] flex-col justify-center gap-2 rounded-[4px] border border-[#e6ddcd] bg-[var(--tarjeta)] px-8 py-4 text-[15px] sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-[12px] font-medium tracking-[0.15em]">SALA DE VENTAS</span>
             <span>
               KM 12 Vía al Mar · <span className="underline underline-offset-2">8 am a 5 pm</span>
             </span>
@@ -509,20 +517,22 @@ function Home() {
       </section>
 
       {/* Desde el exterior */}
-      <section className="bg-[var(--verde)] py-16 text-[#f4efe7] md:py-20">
-        <div className={`${contenedor} grid gap-10 lg:grid-cols-2 lg:items-center`}>
+      <section className="bg-[var(--verde)] py-24 text-[#f4efe7]">
+        <div className={`${contenedor} grid gap-10 lg:grid-cols-[1fr_560px] lg:items-center`}>
           <div>
             <p className="eyebrow !text-[var(--oro)]">Desde el exterior</p>
-            <h2 className="serif mt-3 text-[34px] leading-[1.1] md:text-[44px]">
-              ¿Vives fuera de Colombia? Compra desde donde estás.
+            <h2 className="serif mt-3 text-[36px] font-medium leading-[1.05] md:text-[52px] md:leading-[52px]">
+              ¿Vives fuera de Colombia?
+              <br />
+              Compra desde donde estás.
             </h2>
-            <p className="mt-4 max-w-[480px] text-[11px] text-white/75">
+            <p className="mt-4 max-w-[600px] text-[14.5px] leading-[1.8] text-white/75">
               Precios en pesos colombianos. Si no resides en Colombia, con la ayuda de Alianza Fiduciaria y Alianza Valores puedes
               transferir tus recursos desde el exterior.
             </p>
           </div>
           <div>
-            <ol className="space-y-3">
+            <ol className="space-y-[14px]">
               {[
                 "Recibe tu cotización por WhatsApp o correo.",
                 "Conoce OLIV por videollamada, en tu horario.",
@@ -530,8 +540,8 @@ function Home() {
                   Vincúlate y paga en línea a través de <span className="underline underline-offset-2">Alianza Fiduciaria</span>.
                 </>,
               ].map((texto, i) => (
-                <li key={i} className="flex items-center gap-3 text-[13px]">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--oro)] text-[11px]">
+                <li key={i} className="flex items-center gap-3 text-[17px]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--oro)] text-[12px]">
                     {i + 1}
                   </span>
                   <span>{texto}</span>
@@ -539,29 +549,34 @@ function Home() {
               ))}
             </ol>
             <div className="mt-6">
-              <BotonOro icono={<Video size={14} />}>Agendar una videollamada</BotonOro>
+              <BotonOro className="h-[50px] md:w-[294px]">
+                <Video size={15} />
+                Agendar una videollamada
+              </BotonOro>
             </div>
           </div>
         </div>
       </section>
 
       {/* Cotización */}
-      <section id="cotizar" className="scroll-mt-4 bg-[var(--arena-oscura)] py-16 md:py-20">
-        <div className={contenedor}>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <section id="cotizar" className="scroll-mt-4">
+        <div className="bg-[var(--arena-cotizacion)] py-24">
+          <div className={`${contenedor} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}>
             <div>
               <p className="eyebrow">Tu cotización</p>
-              <h2 className="serif mt-3 max-w-[640px] text-[34px] leading-[1.1] md:text-[44px]">
+              <h2 className="serif mt-3 max-w-[650px] text-[36px] font-medium leading-[1.05] md:text-[54px] md:leading-[56px]">
                 Recibe tu cotización y tu plan de pagos por WhatsApp
               </h2>
             </div>
-            <BotonOro>
-              Quiero mi cotización <ArrowRight size={14} />
+            <BotonOro className="h-[58px] text-[17px] md:w-[284px]">
+              Quiero mi cotización <ArrowRight size={15} />
             </BotonOro>
           </div>
-          <div className="mt-12">
+        </div>
+        <div className="bg-[var(--arena-formulario)] py-24">
+          <div className={contenedor}>
             <p className="eyebrow">Formulario</p>
-            <div className="mt-4 max-w-[720px]">
+            <div className="mt-6 max-w-[720px]">
               <HubSpotForm />
             </div>
           </div>
@@ -569,13 +584,13 @@ function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-14">
+      <footer className="bg-[var(--arena-footer)] pb-24 pt-[50px]">
         <div className={contenedor}>
           <div className="flex items-end gap-3">
-            <img src={logoVerde} alt="OLIV Cartagena" className="h-9 w-auto" />
+            <img src={logoVerde} alt="OLIV Cartagena" className="h-[42px] w-auto" />
             <span className="serif text-[17px] italic text-[var(--vino)]">es buen vivir.</span>
           </div>
-          <div className="mt-4 space-y-1 text-[10px] text-[#4f4f45]">
+          <div className="mt-4 space-y-[2px] text-[13px] leading-5 text-[#4f4f45]">
             <p>KM 12 Vía al Mar, Zona Norte, Cartagena de Indias.</p>
             <p>AED Constructores S.A.S.</p>
             <a href="/politica-de-tratamiento-de-datos" className="underline underline-offset-2">
