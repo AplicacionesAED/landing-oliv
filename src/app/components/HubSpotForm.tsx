@@ -50,6 +50,35 @@ const aplicarInteres = () => {
   }
 };
 
+// Lo que el editor de estilos de HubSpot no permite. El CSS de la página no entra al iframe: se inyecta.
+const ESTILOS_FORM = `
+form label { font-weight: 500 !important; }
+form .hs-input:not([type="checkbox"]):not([type="radio"]) {
+  background: #fff !important; border: 1px solid #d8d0c0 !important; border-radius: 6px !important; color: #3c463a !important; box-shadow: none !important;
+}
+form .hs-input:focus { border-color: #b8943f !important; outline: none !important; box-shadow: 0 0 0 2px rgba(184,148,63,.2) !important; }
+form .hs-input.invalid.error { border-color: #6b1f2e !important; }
+form .hs-error-msg, form .hs-error-msgs label { color: #6b1f2e !important; }
+form a { color: #2e3d1f !important; }
+form input[type="checkbox"], form input[type="radio"] { accent-color: #2e3d1f !important; }
+form .hs-button {
+  border-radius: 6px !important; text-transform: uppercase !important; letter-spacing: 1.5px !important; font-weight: 600 !important;
+  transition: background-color .2s !important;
+}
+form .hs-button:hover, form .hs-button:focus { background-color: #a3822f !important; border-color: #a3822f !important; }
+`;
+
+const estilarFormulario = (id: string) => {
+  for (const iframe of document.querySelectorAll<HTMLIFrameElement>(`#${id} iframe`)) {
+    const doc = iframe.contentDocument;
+    if (!doc || doc.getElementById("oliv-estilos")) continue;
+    const style = doc.createElement("style");
+    style.id = "oliv-estilos";
+    style.textContent = ESTILOS_FORM;
+    doc.head.appendChild(style);
+  }
+};
+
 export const elegirInteres = (valor: "VIVE" | "INVIERTE") => {
   interesElegido = valor;
   aplicarInteres();
@@ -69,7 +98,10 @@ export const HubSpotForm = () => {
           portalId: PORTAL_ID,
           formId: FORM_ID,
           target: `#${id}`,
-          onFormReady: aplicarInteres,
+          onFormReady: () => {
+            estilarFormulario(id);
+            aplicarInteres();
+          },
           onBeforeFormSubmit: aplicarInteres,
         });
       })
