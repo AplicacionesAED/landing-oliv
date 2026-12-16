@@ -265,13 +265,16 @@ function Home() {
   return (
     <div className="home-oliv min-h-screen">
       {/* 1 · Primer pantallazo con cotización por pasos */}
-      <header className="relative mx-auto max-w-[1440px] overflow-hidden bg-[var(--verde)] text-[var(--crema)] min-[1360px]:h-[860px]">
+      <header className="relative overflow-hidden bg-[var(--verde)] text-[var(--crema)]">
         <Recorte src="/home/hero-aereo.webp" style={{ height: "100%", left: "-12.18%", top: 0, width: "124.37%", objectFit: "cover" }} />
         <div
           className="absolute inset-0"
           style={{ backgroundImage: "linear-gradient(90deg, rgba(28,43,26,0.9) 0%, rgba(28,43,26,0.66) 40%, rgba(28,43,26,0.2) 70%, rgba(28,43,26,0.12) 100%)" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-[200px] bg-gradient-to-b from-[#1c2b1a00] to-[#1c2b1a99]" />
+
+        {/* Fondo a todo el ancho; el contenido se mantiene en el frame de 1440 px del Figma. */}
+        <div className="relative mx-auto max-w-[1440px] min-[1360px]:h-[860px]">
 
         <div className="relative flex h-[96px] items-center justify-between px-6 md:px-12 xl:px-[120px]">
           <Logo claro />
@@ -354,6 +357,7 @@ function Home() {
             Tus aportes se consignan en Alianza Fiduciaria · Construyen AED Constructores y J&amp;S Constructora
           </p>
           <p className="text-[11px] tracking-[0.6px] text-[#f5f0e8d9]">Render ilustrativo</p>
+        </div>
         </div>
       </header>
 
