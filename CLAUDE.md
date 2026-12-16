@@ -1,6 +1,6 @@
 # landing-oliv
 
-Micrositio en React + Vite + TypeScript del macroproyecto inmobiliario Oliv, desplegado en Cloudflare Workers (Static Assets). A diferencia de las otras dos landings de la marca (`landing-invierte-oliv`, `landing-vive-oliv`), este sitio **no es una landing comercial**: la ruta `/` redirige a `/politica-de-tratamiento-de-datos` (manual legal de tratamiento de datos personales del proyecto) y expone además el brochure digital interactivo del proyecto en `/brochure-digital` y `/brochure-digital-mobile`.
+Micrositio en React + Vite + TypeScript del macroproyecto inmobiliario Oliv, desplegado en Cloudflare Workers (Static Assets). La ruta `/` es la página web principal de OLIV (`src/app/pages/Home.tsx`, maquetada desde el Figma "pagina web oliv 2"), con el formulario de HubSpot al final (`#cotizar`). El sitio expone además el manual legal de tratamiento de datos personales en `/politica-de-tratamiento-de-datos` y el brochure digital interactivo en `/brochure-digital` y `/brochure-digital-mobile`.
 
 ## Comandos
 
