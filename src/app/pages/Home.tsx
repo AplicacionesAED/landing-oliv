@@ -647,7 +647,7 @@ function Home() {
         <div className="bg-[#ece8dc] py-16 md:py-[96px]">
           <div className={contenedor}>
             <div id="cotizar" className="mx-auto max-w-[890px] scroll-mt-6 rounded-2xl border border-[#ece6da] bg-white px-4 py-8 shadow-[0_30px_70px_-10px_rgba(28,43,26,0.25)] sm:px-10 sm:py-10 md:px-[50px] md:py-[50px]">
-              <h2 className="serif px-2 text-[28px] font-semibold leading-tight sm:px-0 md:text-[32px]">Regístrate y accede a precios de lanzamiento</h2>
+              <h2 className="serif px-2 text-[28px] font-semibold leading-tight sm:px-0 md:text-[32px]">Regístrate y recibe tu cotización</h2>
               <p className="mt-2 px-2 text-[15px] text-[var(--texto-suave)] sm:px-0 md:text-[16px]">
                 Déjanos tus datos para recibir información exclusiva y prioritaria.
               </p>
