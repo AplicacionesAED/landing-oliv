@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { HubSpotForm } from "../components/HubSpotForm";
+import { HubSpotForm, elegirInteres } from "../components/HubSpotForm";
 import icoPin36 from "@/assets/iconos/v6.svg";
 import icoVideo from "@/assets/iconos/v7.svg";
 import icoFlecha20 from "@/assets/iconos/v8.svg";
@@ -16,24 +15,6 @@ import "./Home.css";
 // Maquetada desde el Figma "pagina web oliv 2" (frame de 1440 px, contenido de 1200 px).
 const COTIZAR = "#cotizar";
 
-// Campo oculto del formulario de HubSpot con el interés elegido en el hero (VIVE / INVIERTE).
-// Formato del API de formularios v4: "<objectTypeId>/<propiedad>"; 0-1 = contacto.
-const CAMPO_INTERES = "0-1/interes_oliv";
-
-type FormularioHubSpot = { setFieldValue: (campo: string, valor: string) => void };
-declare global {
-  interface Window {
-    HubSpotFormsV4?: { getForms: () => FormularioHubSpot[]; getFormFromEvent: (e: Event) => FormularioHubSpot };
-  }
-}
-
-// Si el formulario aún no cargó cuando la persona elige, el valor se aplica en cuanto esté listo.
-let interesElegido: string | null = null;
-
-const elegirInteres = (valor: "VIVE" | "INVIERTE") => {
-  interesElegido = valor;
-  window.HubSpotFormsV4?.getForms().forEach((f) => f.setFieldValue(CAMPO_INTERES, valor));
-};
 const contenedor = "mx-auto w-full max-w-[1440px] px-6 md:px-12 xl:px-[120px]";
 
 /** Imagen recortada igual que en el Figma: posición y tamaño relativos a su caja. */
@@ -285,14 +266,6 @@ const BloqueTipologias = ({
 );
 
 function Home() {
-  useEffect(() => {
-    const alCargar = (e: Event) => {
-      if (interesElegido) window.HubSpotFormsV4?.getFormFromEvent(e).setFieldValue(CAMPO_INTERES, interesElegido);
-    };
-    window.addEventListener("hs-form-event:on-ready", alCargar);
-    return () => window.removeEventListener("hs-form-event:on-ready", alCargar);
-  }, []);
-
   return (
     <div className="home-oliv min-h-screen">
       {/* 1 · Primer pantallazo con cotización por pasos */}
@@ -678,7 +651,7 @@ function Home() {
               <p className="mt-2 px-2 text-[15px] text-[var(--texto-suave)] sm:px-0 md:text-[16px]">
                 Déjanos tus datos para recibir información exclusiva y prioritaria.
               </p>
-              <div className="-mx-4 mt-6 sm:mx-auto sm:mt-8 sm:max-w-[690px]">
+              <div className="mx-auto mt-6 max-w-[690px] px-2 sm:mt-8 sm:px-0">
                 <HubSpotForm />
               </div>
               <p className="mt-8 text-center text-[13px] font-semibold text-[var(--texto-suave)]">
