@@ -1,22 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@400;500;600&display=swap');
 
-/* Colores tomados del prototipo de Figma "pagina web oliv 2". */
+/* Tokens del Figma "pagina web oliv 2". */
 .home-oliv {
-  --verde: #2f3c20;
-  --verde-texto: #252412;
-  --oro: #b6943b;
-  --oro-texto: #9a7a30;
-  --vino: #7b2340;
-  --oliva: #7d8b3a;
-  --arena: #f5f0ea;
-  --arena-oscura: #ede5d8;
-  --arena-cotizacion: #f0e8db;
-  --arena-formulario: #ece8dc;
-  --arena-footer: #ebe3d8;
-  --tarjeta: #fefdf8;
+  --verde: #2e3d1f;
+  --verde-oscuro: #1c2b1a;
+  --verde-exterior: #3b4d28;
+  --texto: #3c463a;
+  --texto-suave: #5b6358;
+  --texto-nota: #4a5247;
+  --oro: #b8943f;
+  --oro-claro: #d9bf7e;
+  --oro-eyebrow: #7a5f1e;
+  --crema: #f5f0e8;
+  --arena: #ede6d8;
+  --tarjeta: #fffdf8;
+  --borde: #e3dacb;
+  --borde-tipologia: #ddd3c1;
+  --vino: #6b1f2e;
+  --oliva: #7e8c3a;
   font-family: "Jost", sans-serif;
-  color: var(--verde-texto);
-  background: var(--arena);
+  /* Figma usa "line-height: normal" salvo donde se indica otro valor. */
+  line-height: normal;
+  color: var(--verde);
+  background: var(--crema);
 }
 
 .home-oliv .serif {
@@ -25,8 +31,22 @@
 
 .home-oliv .eyebrow {
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  color: var(--oro-texto);
+  color: var(--oro-eyebrow);
+}
+
+.home-oliv .titulo-seccion {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+@media (min-width: 768px) {
+  .home-oliv .titulo-seccion {
+    font-size: 50px;
+    line-height: 51px;
+  }
 }
